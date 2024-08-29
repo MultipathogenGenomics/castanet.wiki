@@ -22,3 +22,4 @@ Described in Mayne, R., Secret., S., Geoghegan, C., et al. (2024) Castanet: a pi
 ## [Usage](https://github.com/MultipathogenGenomics/castanet/wiki/Usage)
 ## [Output file interpretation](https://github.com/MultipathogenGenomics/castanet/wiki/Output)
 ## [Guide for contributors](https://github.com/MultipathogenGenomics/castanet/wiki/Contributors)
+## [Advanced usage](https://github.com/MultipathogenGenomics/castanet/wiki/Advanced)
