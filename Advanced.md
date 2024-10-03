@@ -11,7 +11,7 @@ Users may pull a pre-made image from [DockerHub at this link](https://hub.docker
 Users may build a Docker container from source using the following instructions.
 1. Ensure your system has Docker installed.
 1. Navigate to the Castanet repository.
-1. Build the container with ```$ docker build --tag 'castanet'```
+1. Build the container with ```$ docker build --tag 'castanet' .```
 
 ## Executing commands 
 1. Run the container with ```$ docker run -d -v /path/to/data:/path/to/mount 'castanet' sleep infinity```, changing `path/to/data` to the volume you wish to mount and `path/to/mount` to where your mounted directory should live inside the container.
