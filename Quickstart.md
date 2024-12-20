@@ -7,9 +7,9 @@
 1. Install the software (see [Installation instructions](https://github.com/MultipathogenGenomics/castanet/wiki/Installation)).
 1. Ensure your Castanet Conda environment is active.
 1. Check dependencies installed correctly; check for red warnings in the terminal as these will come with guidance as to any installation issues and how to fix them.
- ```$ python3 -m dev.castanet_lite_deptest```
+ ```$ python3 -m app.castanet_lite_deptest```
 1. Run an end-to-end job
-```$ python3 -m dev.castanet_lite -ExpDir data/eval -ExpName CastanetTest -SaveDir ./experiments -RefStem data/eval/ref.fa ```
+```$ python3 -m app.castanet_lite -ExpDir data/eval -ExpName CastanetTest -SaveDir ./experiments -RefStem data/eval/ref.fa ```
 1. Check the output in "./experiments/CastanetTest" (see [Output file descriptions](https://github.com/MultipathogenGenomics/castanet/wiki/Output)).
 
 ## GUI
