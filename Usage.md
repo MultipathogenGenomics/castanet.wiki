@@ -23,7 +23,7 @@ All parameter descriptions with data typing can be found in the GUI: from the da
 *  "DepthInf": (OPTIONAL, For regenerating full CSV with new clinical info): Path to previously generated CSV file of read depth per position for each probe, for all samples in this batch.
 *  "SamplesFile": (OPTIONAL) If specified, read raw read numbers from this CSV (needs cols 'sampleid', 'pt', 'rawreadnum'). If not specified, CASTANET will read the raw read numbers from the input bam file, i.e. it will assume you haven't pre-filtered the file.
 *  "PostFilt": If true, post hoc filter BAM file to remove reads marked as contamination.
-*  "SingleEndedReads": Experimental feature for non-paired read sets. Recommend to leave as: false.
+*  "SingleEndedReads": Set to true for non-paired reads, including NANOPORE; Castanet will only look for a single read file.
 
 
 # Generating custom probe files
