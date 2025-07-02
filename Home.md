@@ -13,9 +13,11 @@ O       o O       o O       o O       o O
 o       O o       O o       O O       O o
 ```
 
-Forked from https://github.com/tgolubch/castanet
-
 Described in Mayne, R., Secret., S., Geoghegan, C., et al. (2024) Castanet: a pipeline for rapid analysis of targeted multi-pathogen genomic data. <i>Bioinformatics</i>, btae591. https://doi.org/10.1093/bioinformatics/btae591
+
+Based on fork from https://github.com/tgolubch/castanet
+
+**N.b. this guide is not a substitute for technical expertise. Do not attempt installation or use of this software until you have read the guide and are confident you understand all instructions. Always defer to your local system administrator's guidance**
 
 ## [Installation](https://github.com/MultipathogenGenomics/castanet/wiki/Installation)
 ## [Quick start](https://github.com/MultipathogenGenomics/castanet/wiki/Quickstart)
