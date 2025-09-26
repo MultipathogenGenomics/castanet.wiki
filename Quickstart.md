@@ -12,6 +12,9 @@
 ```$ python3 -m app.castanet_lite -ExpDir data/eval -ExpName CastanetTest -SaveDir ./experiments -RefStem data/eval/ref.fa -DoKrakenPrefilter False```
 1. Check the output in "./experiments/CastanetTest" (see [Output file descriptions](https://github.com/MultipathogenGenomics/castanet/wiki/Output)).
 
+# Illumina or ONT?
+If you're using ONT / single ended reads, simply set the "SingleEndedReads" argument to true. We also highly recommend changing the MSA tool ("Mapper") to minimap2.
+
 ## GUI
 1. Install the software (see [Installation instructions](https://github.com/MultipathogenGenomics/castanet/wiki/Installation)).
 1. Ensure your Castanet Conda environment is active.
