@@ -26,6 +26,7 @@ N.b. this guide is not a substitute for technical expertise. Do not attempt inst
 ## [Installation](https://github.com/MultipathogenGenomics/castanet/wiki/Installation)
 ## [Quick start](https://github.com/MultipathogenGenomics/castanet/wiki/Quickstart)
 ## [Usage](https://github.com/MultipathogenGenomics/castanet/wiki/Usage)
+## [Making a mapping reference](https://github.com/MultipathogenGenomics/castanet/wiki/References)
 ## [Output file interpretation](https://github.com/MultipathogenGenomics/castanet/wiki/Output)
 ## [Guide for contributors](https://github.com/MultipathogenGenomics/castanet/wiki/Contributors)
 ## [Advanced usage](https://github.com/MultipathogenGenomics/castanet/wiki/Advanced)

@@ -1,0 +1,41 @@
+# Making a mapping reference file
+## TL;DR
+If you're confident your mapping reference (.fasta) will work with Castanet, start a Castanet run using this as input to the "RefStem" argument.
+
+If you need to make a Castanet-compatible mapping reference, please read the following. It will guide you to generating a reference description file (.csv), which you can input to Castanet runs as the "MappingRefTable" argument, alongside the "RefStem".
+
+## How Mapping reference aggregation works
+Constructing a mapping reference (.fasta file) is the most important step in designing a Castanet run. This is because Castanet aggregates reads to probe sets (/organisms) through parsing (interpreting) the headers (">xyz") in your mapping reference file.
+
+The two rules for how Castanet aggregates are as follows.
+1. Everything before the first underscore is treated as your "probetype", i.e. all reads mapped to references with the same text before an underscore get grouped together.
+1. Within the "probetype", everything before the first hyphen is interpreted as the "organism". The organism field isn't essential, and if you have no hyphens in the probetype, the organism field will be set to the same value as the probetype.
+
+<img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs.png" alt="drawing" width="500" />
+
+E.g in the above example, the sequences mapped to top sequence will aggregate to the probetype "InfluenzaA-segment1". Sequences mapped to the bottom two will all aggregate to "InfluenzaA-segment2". All reads mapped to any of these sequences will be labelled as organism "InfluenzaA".
+
+## Golden rules of FASTA header design
+Try to keep your headers to a sensible length, with no spaces, no delimiters other than underscores or hyphens, and no unprintable characters. This is a requirement because Castanet calls several command line tools that need to parse these headers.
+
+Castanet has systems built in to either manually correct errors in headers, or otherwise inform users that their input are invalid, but as there are an almost infinite number of variations in headers, don't assume that the software is perfect at doing this!
+
+## Designing a mapping reference file with Castanet's utility functions
+### 1. I'd rather do it myself
+If you're comfortable bulk-editing your mapping reference file using regular expressions, you're free to do so. Simply specify your mapping reference file as the "RefStem" argument, and leave the "MappingRefTable" argument as an empty string.
+### 2. I want Castanet to help design my mapping reference
+Castanet has a utility function to help design your mapping reference:
+* API: /convert_mapping_reference/
+* CLI: ```$ python3 -m app.convert_mapping_reference --in_file XXX.fasta --out_file YYY.csv```
+This function loads a fasta file containing mapping references, and attempts to separate your headers into organism and probetype columns. You can then manually edit these fields, and input them to your run alongside your mapping reference file.
+
+1. Source a mapping reference .fasta file. The example given below is an example of non-compatible mapping reference headers that can be converted using this function.
+<img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs2.png" alt="drawing" width="500" />
+1. Run the mapping reference converter. In the example below, there are no hyphens or underscores, so the converter is unable to accurately determine the organism or virus name from the header.
+    * In the API, find the '/convert_mapping_ref/' endpoint, specify your input fasta file as "InFile" and where to save your output csv as "OutFile".
+    * In the CLI, run ```$ python3 -m app.convert_mapping_reference --in_file XXX.fasta --out_file YYY.csv```
+<img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs3.png" alt="drawing" width="500" />
+1. Manually edit the file to show the correct organism and probetype (keeping in mind to avoid spaces, delimiters etc.)
+<img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs4.png" alt="drawing" width="500" />
+1. Start your Castanet run, specifying your original mapping reference file in the "RefStem" field, and your edited csv file as the "MappingRefTable" field. The output from a representative Castanet run is shown below (XXX_depth.csv), showing how reads were aggregated to each probetype. 
+<img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs5.png" alt="drawing" width="500" />
