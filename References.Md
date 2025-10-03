@@ -13,7 +13,7 @@ The two rules for how Castanet aggregates are as follows.
 
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs.png" alt="drawing" width="500" />
 
-E.g in the above example, sequences mapped to top sequence will aggregate to the probetype "InfluenzaA-segment1". Sequences mapped to the bottom two will all aggregate to "InfluenzaA-segment2". All reads mapped to any of these sequences will be labelled as organism "InfluenzaA".
+E.g in the above example, sequences mapped to top reference will aggregate to the probetype "InfluenzaA-segment1". Sequences mapped to the bottom two will all aggregate to "InfluenzaA-segment2". All reads mapped to any of these sequences will be labelled as organism "InfluenzaA".
 
 ## Golden rules of FASTA header design
 Try to keep your headers to a sensible length, with no spaces, no delimiters other than underscores or hyphens, and no unprintable characters. This is a requirement because Castanet calls several command line tools that need to parse these headers.
@@ -27,14 +27,19 @@ If you're comfortable bulk-editing your mapping reference file using regular exp
 Castanet has a utility function to help design your mapping reference:
 * API: /convert_mapping_reference/
 * CLI: ```$ python3 -m app.convert_mapping_reference --in_file XXX.fasta --out_file YYY.csv```
-This function loads a fasta file containing mapping references, and attempts to separate your headers into organism and probetype columns. You can then manually edit these fields, and input them to your run alongside your mapping reference file.
 
+This function loads a fasta file containing mapping references, and attempts to separate your headers into organism and probetype columns in a .csv file. You can then manually edit these fields, and input them to your run alongside your mapping reference file. Castanet will obey aggregation rules set in the .csv, rather than in the .fasta.
+
+
+Example workflow:
 1. Source a mapping reference .fasta file. The example given below is an example of non-compatible mapping reference headers that can be converted using this function.
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs2.png" alt="drawing" width="500" />
 
-2. Run the mapping reference converter. In the example below, there are no hyphens or underscores, so the converter is unable to accurately determine the organism or virus name from the header.
+2. Run the mapping reference converter. 
     * In the API, find the '/convert_mapping_ref/' endpoint, specify your input fasta file as "InFile" and where to save your output csv as "OutFile".
     * In the CLI, run ```$ python3 -m app.convert_mapping_reference --in_file XXX.fasta --out_file YYY.csv```
+
+    The example below shows the .csv output from the .fasta file shown in step 1. As there were no hyphens or underscores, the converter was unable to accurately determine the organism or virus name from the header. Headers where no probetype can be determined are automatically labelled "unaggregated", to make it easier to find them.
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs3.png" alt="drawing" width="500" />
 
 3. Manually edit the file to show the correct organism and probetype (keeping in mind to avoid spaces, delimiters etc.)
