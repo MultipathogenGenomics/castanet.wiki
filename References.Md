@@ -1,19 +1,19 @@
 # Making a mapping reference file
 ## TL;DR
-If you're confident your mapping reference (.fasta) will work with Castanet, start a Castanet run using this as input to the "RefStem" argument.
+If you're confident your mapping reference (.fasta) will work with Castanet, start a Castanet run using this as input to the "RefStem" argument. You may leave the "MappingRefTable" argument as an empty string.
 
-If you need to make a Castanet-compatible mapping reference, please read the following. It will guide you to generating a reference description file (.csv), which you can input to Castanet runs as the "MappingRefTable" argument, alongside the "RefStem".
+If you need to make a Castanet-compatible mapping reference, please read the following. It will guide you to generating a reference description file (.csv), which you can manually edit and input to Castanet runs as the "MappingRefTable" argument, alongside the "RefStem", to control how the probetype aggregation works.
 
 ## How Mapping reference aggregation works
 Constructing a mapping reference (.fasta file) is the most important step in designing a Castanet run. This is because Castanet aggregates reads to probe sets (/organisms) through parsing (interpreting) the headers (">xyz") in your mapping reference file.
 
 The two rules for how Castanet aggregates are as follows.
-1. Everything before the first underscore is treated as your "probetype", i.e. all reads mapped to references with the same text before an underscore get grouped together.
+1. Everything before the first underscore is treated as your "probetype", i.e. all reads mapped to references with the same text before an underscore get grouped together. The probetype field is mandatory.
 1. Within the "probetype", everything before the first hyphen is interpreted as the "organism". The organism field isn't essential, and if you have no hyphens in the probetype, the organism field will be set to the same value as the probetype.
 
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs.png" alt="drawing" width="500" />
 
-E.g in the above example, the sequences mapped to top sequence will aggregate to the probetype "InfluenzaA-segment1". Sequences mapped to the bottom two will all aggregate to "InfluenzaA-segment2". All reads mapped to any of these sequences will be labelled as organism "InfluenzaA".
+E.g in the above example, sequences mapped to top sequence will aggregate to the probetype "InfluenzaA-segment1". Sequences mapped to the bottom two will all aggregate to "InfluenzaA-segment2". All reads mapped to any of these sequences will be labelled as organism "InfluenzaA".
 
 ## Golden rules of FASTA header design
 Try to keep your headers to a sensible length, with no spaces, no delimiters other than underscores or hyphens, and no unprintable characters. This is a requirement because Castanet calls several command line tools that need to parse these headers.
