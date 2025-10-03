@@ -31,11 +31,14 @@ This function loads a fasta file containing mapping references, and attempts to 
 
 1. Source a mapping reference .fasta file. The example given below is an example of non-compatible mapping reference headers that can be converted using this function.
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs2.png" alt="drawing" width="500" />
+
 1. Run the mapping reference converter. In the example below, there are no hyphens or underscores, so the converter is unable to accurately determine the organism or virus name from the header.
     * In the API, find the '/convert_mapping_ref/' endpoint, specify your input fasta file as "InFile" and where to save your output csv as "OutFile".
     * In the CLI, run ```$ python3 -m app.convert_mapping_reference --in_file XXX.fasta --out_file YYY.csv```
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs3.png" alt="drawing" width="500" />
+
 1. Manually edit the file to show the correct organism and probetype (keeping in mind to avoid spaces, delimiters etc.)
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs4.png" alt="drawing" width="500" />
+
 1. Start your Castanet run, specifying your original mapping reference file in the "RefStem" field, and your edited csv file as the "MappingRefTable" field. The output from a representative Castanet run is shown below (XXX_depth.csv), showing how reads were aggregated to each probetype. 
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs5.png" alt="drawing" width="500" />
