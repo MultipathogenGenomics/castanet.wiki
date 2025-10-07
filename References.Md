@@ -23,7 +23,7 @@ Castanet has systems built in to either manually correct errors in headers, or o
 ## Designing a mapping reference file with Castanet's utility functions
 ### 1. I'd rather do it myself
 If you're comfortable bulk-editing your mapping reference file using regular expressions, you're free to do so. Simply specify your mapping reference file as the "RefStem" argument, and leave the "MappingRefTable" argument as an empty string.
-### 2. I want Castanet to help design my mapping reference
+### 2. I want Castanet to help design my mapping reference, API user
 Castanet has a utility function to help design your mapping reference:
 * API: /convert_mapping_reference/
 * CLI: ```$ python3 -m app.convert_mapping_reference --in_file XXX.fasta --out_file YYY.csv```
@@ -47,3 +47,7 @@ Example workflow:
 
 4. Start your Castanet run, specifying your original mapping reference file in the "RefStem" field, and your edited csv file as the "MappingRefTable" field. The output from a representative Castanet run is shown below (XXX_depth.csv), showing how reads were aggregated to each probetype. 
 <img src="https://raw.githubusercontent.com/wiki/MultipathogenGenomics/castanet/figs/refs5.png" alt="drawing" width="500" />
+
+### 3. I want Castanet to help design my mapping reference, CLI user.
+Instructions are identical to those for API users, with the exception that the CLI wrapper can be accessed with:
+```$ python3 -m app.convert_mapping_ref -InFile ./my_mapping_ref.fasta -OutFile ./my_mapping_ref_table.csv```
