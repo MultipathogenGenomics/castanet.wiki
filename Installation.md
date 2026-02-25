@@ -15,8 +15,6 @@ We assume the user's system is set up with the following. See attached links for
 ```$ conda create --name castanet python==3.10```
 1. Activate Conda environment
 ```$ conda activate castanet```
-1. Install pip libraries
-```$ pip install -r requirements.txt```
 1. Install bioinformatics CLI dependencies ```$ bash install_deps.sh```
 1. (Optional: alias the command to start a Castanet server; if doing on Mac, sub "bashrc" for "zshrc") ```$ echo "alias castanet='conda activate castanet && uvicorn app.api:app --reload --port 8001'" >> ~/.bashrc```, then refresh your terminal with ```$ source ~/.bashrc```.
 
