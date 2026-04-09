@@ -19,7 +19,11 @@ We assume the user's system is set up with the following. See attached links for
 1. (Optional: alias the command to start a Castanet server; if doing on Mac, sub "bashrc" for "zshrc") ```$ echo "alias castanet='conda activate castanet && uvicorn app.api:app --reload --port 8001'" >> ~/.bashrc```, then refresh your terminal with ```$ source ~/.bashrc```.
 
 ## Mac/OSX
-The Linux guide can be followed as a guideline, with a few modifications. A different Conda channel will need to be added to your environment, and this will be specific to the OSX build you are running, i.e. Intel or Apple Silcon (i.e. osx-arm64); please refer to the [Conda documentation](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). Alternatively, users may opt to install each dependency manually (listed in install_deps.sh), in which case their calls will need to be mapped to the correct terminal commands (e.g. trimmomatic will need to be callable from the terminal, using the command `trimmomatic`). Further, the installer script will need to be called with ```$ sh install_deps.sh```, if bash is unavailable.
+The Linux guide can be followed as a guideline, with a few modifications. A different Conda channel will need to be added to your environment, and this will be specific to the OSX build you are running, i.e. Intel or Apple Silicon (i.e. osx-arm64); please refer to the [Conda documentation](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). For Apple Silicon users should generate an intel (osx-64) environment as some dependencies do not have arm compatible versions on conda. Instructions are as for linux environment setup with the exception of conda environment creation:
+
+```$ CONDA_SUBDIR=osx-64 conda create -n castanet python=3.10```
+
+Alternatively, users may opt to install each dependency manually (listed in install_deps.sh), in which case their calls will need to be mapped to the correct terminal commands (e.g. trimmomatic will need to be callable from the terminal, using the command `trimmomatic`). Further, the installer script will need to be called with ```$ sh install_deps.sh```, if bash is unavailable.
 
 ## Windows
 Windows users are strongly encouraged to install Windows Subsystems for Linux (WSL2), which is fully compatible [(Link to Microsoft documentation)](https://learn.microsoft.com/en-us/windows/wsl/install). 
