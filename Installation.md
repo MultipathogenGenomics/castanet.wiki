@@ -19,7 +19,9 @@ We assume the user's system is set up with the following. See attached links for
 1. (Optional: alias the command to start a Castanet server; if doing on Mac, sub "bashrc" for "zshrc") ```$ echo "alias castanet='conda activate castanet && uvicorn app.api:app --reload --port 8001'" >> ~/.bashrc```, then refresh your terminal with ```$ source ~/.bashrc```.
 
 ## Mac/OSX
-The Linux guide can be followed as a guideline, with a few modifications. A different Conda channel will need to be added to your environment, and this will be specific to the OSX build you are running, i.e. Intel or Apple Silicon (i.e. osx-arm64); please refer to the [Conda documentation](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). For Apple Silicon users should generate an intel (osx-64) environment as some dependencies do not have arm compatible versions on conda. Instructions are as for linux environment setup with the exception of conda environment creation:
+The Linux guide can be followed as a guideline, with a few modifications. A different Conda channel will need to be added to your environment, and this will be specific to the OSX build you are running, i.e. Intel or Apple Silicon (i.e. osx-arm64); please refer to the [Conda documentation](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). 
+
+Apple Silicon users should generate an intel (osx-64) environment as some dependencies do not have arm compatible versions on conda. Instructions are as for linux environment setup with the exception of conda environment creation:
 
 ```$ CONDA_SUBDIR=osx-64 conda create -n castanet python=3.10```
 
