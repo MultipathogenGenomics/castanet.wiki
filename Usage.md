@@ -1,6 +1,7 @@
 # Parameter descriptions
 All parameter descriptions with data typing can be found in the GUI: from the dashboard, scroll down to "Schemas" section; boxes can be expanded to show details for data schema for each endpoint. N.b. this is a schema, NOT an API argument, so don't try copy-pasting it into the GUI dialogue boxes.
 *  "ExpDir": Folder containing your input data. Castanet expects this folder to contain only 2 files, i.e. your paired reads, in .fastq/.fastq.gz format.
+*  "DebugMode": If True, save all intermediate files to user's experiment directory.
 *  "ExpName": Run designation; your output folder will have this name.
 *  "RefStem": Path to file containing mapping references, in .fasta format
 *  "DoTrimming": If true, run trimmomatic to remove adapters and low quality reads.
@@ -19,9 +20,6 @@ All parameter descriptions with data typing can be found in the GUI: from the da
 *  "ExcludeNames": (Optional) Used in combination with "DoKrakenPreFilter", species names to exclude.
 *  "KrakenDbDir": Directory path to database for Kraken2 database, used in combination with "DoKrakenPreFilter". A small database for labelling human reads should be automatically downloaded by the Castanet installation script.
 *  "KeepDups": If true, Castanet will not filter duplicated reads. Users are strongly recommended to keep this enabled.
-*  "Clin": (OPTIONAL) Path to CSV file containing clinical data (must have at least following fields: pt, clin_int; the field "sampleid" if present will be ignored). Other fields will be ignored.
-*  "DepthInf": (OPTIONAL, For regenerating full CSV with new clinical info): Path to previously generated CSV file of read depth per position for each probe, for all samples in this batch.
-*  "SamplesFile": (OPTIONAL) If specified, read raw read numbers from this CSV (needs cols 'sampleid', 'pt', 'rawreadnum'). If not specified, CASTANET will read the raw read numbers from the input bam file, i.e. it will assume you haven't pre-filtered the file.
 *  "PostFilt": If true, post hoc filter BAM file to remove reads marked as contamination.
 *  "SingleEndedReads": Set to true for non-paired reads, including NANOPORE; Castanet will only look for a single read file.
 
@@ -32,7 +30,7 @@ Castanet works by aggregating reads on target at the organism level, which is ac
 
 Ideally probe names will be in the format:
 
-```>Genus_species_....```
+```>Genus-species_....```
 
 E.g.:
 ```

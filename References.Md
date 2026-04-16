@@ -20,6 +20,12 @@ Try to keep your headers to a sensible length, with no spaces, no delimiters oth
 
 Castanet has systems built in to either manually correct errors in headers, or otherwise inform users that their input are invalid, but as there are an almost infinite number of variations in headers, don't assume that the software is perfect at doing this!
 
+## What about hoizontal aggregation (e.g. rMLST genes)?
+Castanet currently supports horizontal aggregation for rMLST genes ONLY. Mapping reference headers containing "BACT0XXXXX" (where "XXXX" are numerals 0-9) are parsed differently to all other header formats when generating a mapping reference table. The bact0x label is used to create a special aggregation key wherein all reads mapping to these references will be aggregated horizontally in order, i.e. bact00001 + bact00002 + ...
+
+An example of a suitable header format for horizontal aggregation could be:
+```streptococcus-pneumoniae_bact00001_cluster1```
+
 ## Designing a mapping reference file with Castanet's utility functions
 ### 1. I'd rather do it myself
 If you're comfortable bulk-editing your mapping reference file using regular expressions, you're free to do so. Simply specify your mapping reference file as the "RefStem" argument, and leave the "MappingRefTable" argument as an empty string.
